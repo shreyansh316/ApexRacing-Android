@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/physics/sim_vehicle_controller.gd" id="1_svc"]
+[ext_resource type="Script" path="res://scripts/vehicles/physics/wheel_suspension.gd" id="2_ws"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sim_hull"]
+size = Vector3(1.84, 0.68, 4.3)
+
+[node name="SimVehicle" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 23
+mass = 1280.0
+script = ExtResource("1_svc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_sim_hull")
+
+[node name="BodyVisuals" type="Node3D" parent="."]
+
+[node name="WheelFL" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.42, 1.42)
+script = ExtResource("2_ws")
+
+[node name="WheelFR" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.42, 1.42)
+script = ExtResource("2_ws")
+is_left = false
+
+[node name="WheelRL" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.42, -1.38)
+script = ExtResource("2_ws")
+is_front = false
+
+[node name="WheelRR" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.42, -1.38)
+script = ExtResource("2_ws")
+is_front = false
+is_left = false
+
+[node name="CameraAnchors" type="Node3D" parent="."]
+
+[node name="HoodAnchor" type="Marker3D" parent="CameraAnchors"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.92, 0.85)
+
+[node name="CockpitAnchor" type="Marker3D" parent="CameraAnchors"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.94, 0.12)
+
+[node name="BumperAnchor" type="Marker3D" parent="CameraAnchors"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.42, 2.26)

@@ -1,0 +1,284 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/garage_scene.gd" id="1_gs"]
+[ext_resource type="Theme" path="res://resources/settings/apex_ui_theme.tres" id="2_thm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gar"]
+sky_top_color = Color(0.05, 0.08, 0.14, 1)
+sky_horizon_color = Color(0.12, 0.18, 0.28, 1)
+
+[sub_resource type="Sky" id="Sky_gar"]
+sky_material = SubResource("ProceduralSkyMaterial_gar")
+
+[sub_resource type="Environment" id="Environment_gar"]
+background_mode = 2
+sky = SubResource("Sky_gar")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tt"]
+top_radius = 3.2
+bottom_radius = 3.4
+height = 0.14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tt"]
+albedo_color = Color(0.11, 0.14, 0.2, 1)
+metallic = 0.4
+roughness = 0.3
+
+[node name="GarageScene" type="Node3D"]
+script = ExtResource("1_gs")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gar")
+
+[node name="Showroom" type="Node3D" parent="."]
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Showroom"]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 4, 6, 4)
+light_energy = 1.6
+shadow_enabled = true
+
+[node name="Turntable" type="Node3D" parent="Showroom"]
+
+[node name="Disk" type="MeshInstance3D" parent="Showroom/Turntable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+mesh = SubResource("CylinderMesh_tt")
+surface_material_override/0 = SubResource("StandardMaterial3D_tt")
+
+[node name="CarRoot" type="Node3D" parent="Showroom/Turntable"]
+
+[node name="GarageCamera" type="Camera3D" parent="Showroom"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 3.2, 1.7, 4.6)
+current = true
+fov = 48.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_thm")
+
+[node name="LeftPanel" type="PanelContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 380.0
+offset_bottom = -20.0
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="UI/Root/LeftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/LeftPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="UI/Root/LeftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "APEX GARAGE"
+
+[node name="VehicleOption" type="OptionButton" parent="UI/Root/LeftPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="SpecsLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.84, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "Specs"
+
+[node name="TabContainer" type="TabContainer" parent="UI/Root/LeftPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Paint" type="VBoxContainer" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+metadata/_tab_index = 0
+
+[node name="SwatchLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Paint"]
+layout_mode = 2
+text = "Primary Paint"
+
+[node name="SwatchGrid" type="GridContainer" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Paint"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="FinishLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Paint"]
+layout_mode = 2
+text = "Finish"
+
+[node name="FinishOption" type="OptionButton" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Paint"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+
+[node name="LiveryLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Paint"]
+layout_mode = 2
+text = "Livery"
+
+[node name="LiveryOption" type="OptionButton" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Paint"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+
+[node name="Wheels" type="VBoxContainer" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+metadata/_tab_index = 1
+
+[node name="WheelStyleLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Wheels"]
+layout_mode = 2
+text = "Wheel Style"
+
+[node name="WheelStyleOption" type="OptionButton" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Wheels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Tune" type="VBoxContainer" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+metadata/_tab_index = 2
+
+[node name="SuspLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Tune"]
+layout_mode = 2
+text = "Suspension Stiffness (0.8x - 1.3x)"
+
+[node name="SuspSlider" type="HSlider" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Tune"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.8
+max_value = 1.3
+step = 0.05
+value = 1.0
+
+[node name="BiasLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Tune"]
+layout_mode = 2
+text = "Front Brake Bias (50% - 75%)"
+
+[node name="BiasSlider" type="HSlider" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Tune"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.5
+max_value = 0.75
+step = 0.02
+value = 0.62
+
+[node name="DiffLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Tune"]
+layout_mode = 2
+text = "Differential Lock (0% - 100%)"
+
+[node name="DiffSlider" type="HSlider" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Tune"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.45
+
+[node name="Upgrades" type="VBoxContainer" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 3
+
+[node name="GarageCreditsLabel" type="Label" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Upgrades"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "CREDITS: 0"
+
+[node name="UpgEngineBtn" type="Button" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Upgrades"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Engine Lv0 -> 250 CR"
+
+[node name="UpgTransBtn" type="Button" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Upgrades"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Transmission Lv0 -> 250 CR"
+
+[node name="UpgBrakesBtn" type="Button" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Upgrades"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Brakes Lv0 -> 250 CR"
+
+[node name="UpgSuspBtn" type="Button" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Upgrades"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Suspension Lv0 -> 250 CR"
+
+[node name="UpgTiresBtn" type="Button" parent="UI/Root/LeftPanel/Margin/VBox/TabContainer/Upgrades"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Tires Lv0 -> 250 CR"
+
+[node name="BackButton" type="Button" parent="UI/Root/LeftPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "BACK TO MENU"
+
+[node name="CameraButtons" type="VBoxContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 220.0
+grow_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="ViewOrbitBtn" type="Button" parent="UI/Root/CameraButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "ORBIT"
+
+[node name="ViewFrontBtn" type="Button" parent="UI/Root/CameraButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "FRONT"
+
+[node name="ViewRearBtn" type="Button" parent="UI/Root/CameraButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "REAR"
+
+[node name="ViewSideBtn" type="Button" parent="UI/Root/CameraButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "SIDE"

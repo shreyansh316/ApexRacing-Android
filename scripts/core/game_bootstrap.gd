@@ -1,12 +1,12 @@
 extends Node
 
-## Entry point scene that initializes core settings and transitions to the Main Menu.
+## Entry point scene that initializes core settings and transitions to Splash / Loading.
 
 
 func _ready() -> void:
 	SettingsManager.apply_quality_profile(SettingsManager.quality_level)
-	call_deferred("_go_to_main_menu")
+	call_deferred("_route_startup")
 
 
-func _go_to_main_menu() -> void:
-	SceneManager.change_scene(GameConstants.SCENE_MAIN_MENU)
+func _route_startup() -> void:
+	SceneManager.change_scene(GameConstants.SCENE_SPLASH)

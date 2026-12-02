@@ -33,7 +33,7 @@ static func run(tree: SceneTree) -> Array[Dictionary]:
 		rpm_node.add_child(g)
 		gates.append(g)
 
-	var vehicles: Array[VehicleController] = [v1, v2]
+	var vehicles: Array[RigidBody3D] = [v1, v2]
 	rpm_node.setup(vehicles, gates, 2)
 
 	# 8. Invalid checkpoint rejection (trying checkpoint 2 before 0)
@@ -47,8 +47,8 @@ static func run(tree: SceneTree) -> Array[Dictionary]:
 	# 7. Checkpoint ordering + 9. Lap completion + 14. Finish detection
 	var lap_completed_count := [0]
 	var finished_fired := [false]
-	rpm_node.lap_completed.connect(func(_v: VehicleController, _l: int, _t: float) -> void: lap_completed_count[0] += 1)
-	rpm_node.racer_finished.connect(func(_v: VehicleController, _t: float) -> void: finished_fired[0] = true)
+	rpm_node.lap_completed.connect(func(_v: RigidBody3D, _l: int, _t: float) -> void: lap_completed_count[0] += 1)
+	rpm_node.racer_finished.connect(func(_v: RigidBody3D, _t: float) -> void: finished_fired[0] = true)
 
 	# Cross start line (0) -> begin lap 1
 	var ok_start: bool = rpm_node.process_checkpoint(v1, 0, 1.0)

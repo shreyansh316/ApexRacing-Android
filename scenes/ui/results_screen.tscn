@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/results_screen.gd" id="1_res"]
+[ext_resource type="Theme" path="res://resources/settings/apex_ui_theme.tres" id="2_thm"]
 
 [node name="ResultsScreen" type="Control"]
 process_mode = 3
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_thm")
 script = ExtResource("1_res")
 
 [node name="Dimmer" type="ColorRect" parent="."]
@@ -76,6 +78,14 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
+
+[node name="NextRoundButton" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/ButtonsRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(165, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "NEXT ROUND"
 
 [node name="RestartButton" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/ButtonsRow"]
 unique_name_in_owner = true

@@ -3,10 +3,10 @@ extends Node
 
 ## Tracks ordered checkpoint validation, lap counting, race standings, and finish detection.
 
-signal lap_completed(vehicle: VehicleController, completed_lap: int, lap_time: float)
-signal racer_finished(vehicle: VehicleController, finish_time: float)
+signal lap_completed(vehicle: RigidBody3D, completed_lap: int, lap_time: float)
+signal racer_finished(vehicle: RigidBody3D, finish_time: float)
 signal standings_updated(standings: Array[Dictionary])
-signal invalid_checkpoint_rejected(vehicle: VehicleController, got_idx: int, expected_idx: int)
+signal invalid_checkpoint_rejected(vehicle: RigidBody3D, got_idx: int, expected_idx: int)
 
 var total_laps: int = GameConstants.DEFAULT_TOTAL_LAPS
 var _checkpoints: Array[CheckpointGate] = []
@@ -14,7 +14,7 @@ var _racers: Dictionary = {} # instance_id -> Dictionary
 
 
 func setup(
-	vehicles: Array[VehicleController],
+	vehicles: Array[RigidBody3D],
 	checkpoints: Array[CheckpointGate],
 	laps: int
 ) -> void:
@@ -27,11 +27,11 @@ func setup(
 			gate.vehicle_passed.connect(_on_checkpoint_passed)
 
 	for i in range(vehicles.size()):
-		var v: VehicleController = vehicles[i]
+		var v: RigidBody3D = vehicles[i]
 		_racers[v.get_instance_id()] = {
 			"vehicle": v,
-			"name": v.racer_name,
-			"is_player": v.is_player,
+			"name": str(v.get("racer_name")),
+			"is_player": bool(v.get("is_player")),
 			"current_lap": 0, # 0 = before crossing start line for lap 1
 			"next_checkpoint": 0,
 			"checkpoints_completed": 0,
@@ -43,7 +43,7 @@ func setup(
 		}
 
 
-func process_checkpoint(vehicle: VehicleController, checkpoint_index: int, race_time: float) -> bool:
+func process_checkpoint(vehicle: RigidBody3D, checkpoint_index: int, race_time: float) -> bool:
 	var id: int = vehicle.get_instance_id()
 	if not _racers.has(id):
 		return false
@@ -95,7 +95,7 @@ func update_standings() -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	for id in _racers:
 		var state: Dictionary = _racers[id]
-		var v: VehicleController = state["vehicle"]
+		var v: RigidBody3D = state["vehicle"]
 		var next_cp_idx: int = state["next_checkpoint"]
 		var dist_to_next: float = 0.0
 		if next_cp_idx >= 0 and next_cp_idx < _checkpoints.size():
@@ -120,12 +120,21 @@ func update_standings() -> Array[Dictionary]:
 	return list
 
 
-func get_racer_state(vehicle: VehicleController) -> Dictionary:
+func get_racer_state(vehicle: RigidBody3D) -> Dictionary:
 	var id: int = vehicle.get_instance_id()
 	return _racers.get(id, {})
 
 
-func _on_checkpoint_passed(checkpoint_index: int, vehicle: VehicleController) -> void:
+func all_racers_finished() -> bool:
+	if _racers.is_empty():
+		return false
+	for id in _racers:
+		if not bool(_racers[id]["finished"]):
+			return false
+	return true
+
+
+func _on_checkpoint_passed(checkpoint_index: int, vehicle: RigidBody3D) -> void:
 	var race_manager := get_parent()
 	var race_time: float = 0.0
 	if race_manager != null and race_manager.has_method("get_race_time"):

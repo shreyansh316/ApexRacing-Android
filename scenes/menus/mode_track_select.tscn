@@ -1,0 +1,306 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mode_track_select.gd" id="1_mts"]
+[ext_resource type="Theme" path="res://resources/settings/apex_ui_theme.tres" id="2_thm"]
+
+[node name="ModeTrackSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_thm")
+script = ExtResource("1_mts")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0431373, 0.0627451, 0.109804, 1)
+
+[node name="TopAccent" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 6.0
+grow_horizontal = 2
+color = Color(0.960784, 0.619608, 0.0431373, 1)
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "RACE SETUP — MODE, CIRCUIT & VEHICLE"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 80.0
+offset_right = -32.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="ModePanel" type="PanelContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Columns/ModePanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Lbl" type="Label" parent="Columns/ModePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "1. GAME MODE"
+horizontal_alignment = 1
+
+[node name="ModeTitle" type="Label" parent="Columns/ModePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "QUICK RACE"
+horizontal_alignment = 1
+
+[node name="ModeDesc" type="Label" parent="Columns/ModePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 1)
+text = "Details"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Nav" type="HBoxContainer" parent="Columns/ModePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ModePrev" type="Button" parent="Columns/ModePanel/VBox/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 46)
+layout_mode = 2
+text = "<"
+
+[node name="ModeNext" type="Button" parent="Columns/ModePanel/VBox/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 46)
+layout_mode = 2
+text = ">"
+
+[node name="CustomRow" type="HBoxContainer" parent="Columns/ModePanel/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LapsOption" type="OptionButton" parent="Columns/ModePanel/VBox/CustomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 38)
+layout_mode = 2
+
+[node name="AIOption" type="OptionButton" parent="Columns/ModePanel/VBox/CustomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+
+[node name="TrackPanel" type="PanelContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Columns/TrackPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Lbl" type="Label" parent="Columns/TrackPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "2. CIRCUIT"
+horizontal_alignment = 1
+
+[node name="TrackTitle" type="Label" parent="Columns/TrackPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "APEX INTERNATIONAL"
+horizontal_alignment = 1
+
+[node name="TrackDesc" type="Label" parent="Columns/TrackPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 1)
+text = "Details"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Nav" type="HBoxContainer" parent="Columns/TrackPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TrackPrev" type="Button" parent="Columns/TrackPanel/VBox/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 46)
+layout_mode = 2
+text = "<"
+
+[node name="TrackNext" type="Button" parent="Columns/TrackPanel/VBox/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 46)
+layout_mode = 2
+text = ">"
+
+[node name="ClassPanel" type="PanelContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Columns/ClassPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Lbl" type="Label" parent="Columns/ClassPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "3. VEHICLE & CLASS"
+horizontal_alignment = 1
+
+[node name="ClassTitle" type="Label" parent="Columns/ClassPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "APEX GT-R"
+horizontal_alignment = 1
+
+[node name="ClassDesc" type="Label" parent="Columns/ClassPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 1)
+text = "Specs"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Nav" type="HBoxContainer" parent="Columns/ClassPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ClassPrev" type="Button" parent="Columns/ClassPanel/VBox/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 46)
+layout_mode = 2
+text = "<"
+
+[node name="ClassNext" type="Button" parent="Columns/ClassPanel/VBox/Nav"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 46)
+layout_mode = 2
+text = ">"
+
+[node name="WorldRow" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -134.0
+offset_right = -40.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="WeatherLbl" type="Label" parent="WorldRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "WEATHER:"
+vertical_alignment = 1
+
+[node name="WeatherOption" type="OptionButton" parent="WorldRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+
+[node name="TimeLbl" type="Label" parent="WorldRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "TIME:"
+vertical_alignment = 1
+
+[node name="TimeOption" type="OptionButton" parent="WorldRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+
+[node name="DiffLbl" type="Label" parent="WorldRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "AI:"
+vertical_alignment = 1
+
+[node name="DifficultyOption" type="OptionButton" parent="WorldRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 40)
+layout_mode = 2
+
+[node name="AdaptiveCheck" type="CheckButton" parent="WorldRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Adaptive"
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -84.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BackButton" type="Button" parent="BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+text = "BACK"
+
+[node name="HomeButton" type="Button" parent="BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+text = "HOME"
+
+[node name="RandomizeButton" type="Button" parent="BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "RANDOMIZE"
+
+[node name="SelectButton" type="Button" parent="BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "START RACE"

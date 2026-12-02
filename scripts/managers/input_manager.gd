@@ -12,6 +12,20 @@ var touch_brake: bool = false
 var _smoothed_steer: float = 0.0
 
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	GameManager.game_paused_changed.connect(_on_game_paused_changed)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		clear_touch_inputs()
+
+
+func _on_game_paused_changed(_paused: bool) -> void:
+	clear_touch_inputs()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		pause_requested.emit()
@@ -26,7 +40,14 @@ func _process(delta: float) -> void:
 func get_raw_steer() -> float:
 	var left: float = 1.0 if (touch_steer_left or Input.is_action_pressed("steer_left")) else 0.0
 	var right: float = 1.0 if (touch_steer_right or Input.is_action_pressed("steer_right")) else 0.0
-	return left - right
+	var digital: float = left - right
+	if SettingsManager.control_scheme == GameConstants.ControlScheme.TILT_STEER and absf(digital) < 0.01:
+		var accel: Vector3 = Input.get_accelerometer()
+		# Landscape tilt: x or y depending on device orientation; use x with deadzone
+		var tilt: float = -accel.x / 4.5
+		if absf(tilt) > 0.08:
+			return clampf(tilt, -1.0, 1.0)
+	return digital
 
 
 func get_steer() -> float:

@@ -10,6 +10,8 @@ extends Resource
 @export var barrier_height: float = 1.3
 @export var sample_segments: int = 180
 @export var checkpoint_count: int = 12
+@export var runoff_surface_type: StringName = &"grass"
+@export var ground_color: Color = Color(0.18, 0.36, 0.16)
 @export var control_points: PackedVector3Array = PackedVector3Array([
 	Vector3(0, 0, 0),
 	Vector3(0, 0, 75),

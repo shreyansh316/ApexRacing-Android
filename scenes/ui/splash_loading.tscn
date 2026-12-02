@@ -1,0 +1,118 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/splash_loading.gd" id="1_sl"]
+[ext_resource type="Theme" path="res://resources/settings/apex_ui_theme.tres" id="2_thm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sl"]
+sky_top_color = Color(0.04, 0.07, 0.14, 1)
+sky_horizon_color = Color(0.14, 0.22, 0.36, 1)
+
+[sub_resource type="Sky" id="Sky_sl"]
+sky_material = SubResource("ProceduralSkyMaterial_sl")
+
+[sub_resource type="Environment" id="Environment_sl"]
+background_mode = 2
+sky = SubResource("Sky_sl")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sl"]
+size = Vector2(60, 120)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sl"]
+albedo_color = Color(0.08, 0.1, 0.14, 1)
+metallic = 0.25
+roughness = 0.32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gold"]
+bg_color = Color(0.960784, 0.619608, 0.0431373, 1)
+
+[node name="SplashLoading" type="Node3D"]
+script = ExtResource("1_sl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sl")
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="HighwayFloor" type="MeshInstance3D" parent="Stage"]
+mesh = SubResource("PlaneMesh_sl")
+surface_material_override/0 = SubResource("StandardMaterial3D_sl")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Stage"]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 4, 6, 4)
+light_energy = 1.6
+
+[node name="HeroCar" type="Node3D" parent="Stage"]
+
+[node name="Camera3D" type="Camera3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 0.97, 0.24, 0, -0.24, 0.97, 0, 1.35, 5.2)
+current = true
+fov = 50.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_thm")
+
+[node name="TitleLabel" type="Label" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 42.0
+offset_right = 300.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 52
+text = "APEX RACING"
+horizontal_alignment = 1
+
+[node name="Footer" type="ColorRect" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.04, 0.06, 0.11, 0.85)
+
+[node name="StatusLabel" type="Label" parent="UI/Root/Footer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 14.0
+offset_right = -40.0
+offset_bottom = 42.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+theme_override_font_sizes/font_size = 16
+text = "INITIALIZING SYSTEMS..."
+
+[node name="ProgressBar" type="ProgressBar" parent="UI/Root/Footer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -42.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/fill = SubResource("StyleBoxFlat_gold")
+max_value = 100.0
+show_percentage = false

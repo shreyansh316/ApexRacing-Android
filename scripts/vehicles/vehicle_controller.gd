@@ -61,23 +61,28 @@ func set_car_color(new_color: Color) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if is_player:
-		if controls_enabled:
-			_throttle_input = InputManager.get_throttle()
-			_brake_input = InputManager.get_brake()
-			_steer_input = InputManager.get_steer()
-		else:
-			_throttle_input = 0.0
-			_brake_input = 1.0
-			_steer_input = 0.0
-	elif not controls_enabled:
-		_throttle_input = 0.0
-		_brake_input = 1.0
-		_steer_input = 0.0
-
 	_speed_ms = linear_velocity.length()
 	_forward_speed_ms = linear_velocity.dot(global_transform.basis.z)
 	var speed_kmh: float = get_speed_kmh()
+
+	if not controls_enabled:
+		_throttle_input = 0.0
+		_brake_input = 0.0
+		_steer_input = 0.0
+		engine_force = 0.0
+		brake = handling_config.max_brake_force
+		steering = 0.0
+		engine_system.current_gear = "N"
+		engine_system.current_rpm_normalized = 0.15
+		if _taillight_mat != null:
+			_taillight_mat.emission_energy_multiplier = 3.2
+		_prev_velocity = linear_velocity
+		return
+
+	if is_player:
+		_throttle_input = InputManager.get_throttle()
+		_brake_input = InputManager.get_brake()
+		_steer_input = InputManager.get_steer()
 
 	engine_force = engine_system.compute_engine_force(
 		_throttle_input, _brake_input, _forward_speed_ms, speed_kmh, handling_config

@@ -1,123 +1,194 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_mm"]
+[ext_resource type="Theme" path="res://resources/settings/apex_ui_theme.tres" id="2_thm"]
 
-[node name="MainMenu" type="Control"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mm"]
+sky_top_color = Color(0.05, 0.09, 0.17, 1)
+sky_horizon_color = Color(0.16, 0.27, 0.44, 1)
+ground_bottom_color = Color(0.04, 0.08, 0.14, 1)
+ground_horizon_color = Color(0.10, 0.18, 0.30, 1)
+
+[sub_resource type="Sky" id="Sky_mm"]
+sky_material = SubResource("ProceduralSkyMaterial_mm")
+
+[sub_resource type="Environment" id="Environment_mm"]
+background_mode = 2
+sky = SubResource("Sky_mm")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(34, 24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.07, 0.09, 0.13, 1)
+metallic = 0.42
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+size = Vector3(0.8, 7.0, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.11, 0.14, 0.20, 1)
+roughness = 0.6
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_mm")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mm")
+
+[node name="ShowcaseStage" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="ShowcaseStage"]
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
+[node name="BackPillarL" type="MeshInstance3D" parent="ShowcaseStage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3.5, -7.5)
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="BackPillarR" type="MeshInstance3D" parent="ShowcaseStage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.5, -7.5)
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="SoftboxLight" type="DirectionalLight3D" parent="ShowcaseStage"]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 3, 6, 3)
+light_energy = 1.7
+shadow_enabled = true
+
+[node name="RimLight" type="OmniLight3D" parent="ShowcaseStage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.5, -3)
+light_color = Color(0.25, 0.55, 1, 1)
+light_energy = 2.2
+omni_range = 14.0
+
+[node name="ShowcaseCar" type="Node3D" parent="ShowcaseStage"]
+
+[node name="OrbitCamera" type="Camera3D" parent="ShowcaseStage"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 3.2, 1.55, 4.5)
+current = true
+fov = 48.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_mm")
+mouse_filter = 2
+theme = ExtResource("2_thm")
 
-[node name="Background" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.0588235, 0.0823529, 0.12549, 1)
-
-[node name="AccentStripe" type="ColorRect" parent="."]
+[node name="TopBar" type="PanelContainer" parent="UI/Root"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 10.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 74.0
 grow_horizontal = 2
-color = Color(0.901961, 0.223529, 0.27451, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(460, 420)
+[node name="Margin" type="MarginContainer" parent="UI/Root/TopBar"]
 layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+[node name="HBox" type="HBoxContainer" parent="UI/Root/TopBar/Margin"]
 layout_mode = 2
-theme_override_constants/margin_left = 36
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 36
-theme_override_constants/margin_bottom = 32
+theme_override_constants/separation = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+[node name="BrandLabel" type="Label" parent="UI/Root/TopBar/Margin/HBox"]
 layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.945098, 0.980392, 0.933333, 1)
-theme_override_font_sizes/font_size = 44
+theme_override_font_sizes/font_size = 24
 text = "APEX RACING"
+
+[node name="VehicleBadgeLabel" type="Label" parent="UI/Root/TopBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.82, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "Apex GT-R (GT Pro)   •   Apex International"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="CreditsLabel" type="Label" parent="UI/Root/TopBar/Margin/HBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.901961, 0.223529, 0.27451, 1)
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
 theme_override_font_sizes/font_size = 16
-text = "3D CIRCUIT CHAMPIONSHIP"
-horizontal_alignment = 1
+text = "CREDITS: 0"
 
-[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 8)
-layout_mode = 2
-
-[node name="LapsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-alignment = 1
-
-[node name="LapsLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LapsRow"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Race Length:  "
-
-[node name="LapsOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/LapsRow"]
+[node name="GarageButton" type="Button" parent="UI/Root/TopBar/Margin/HBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 44)
+custom_minimum_size = Vector2(105, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+text = "GARAGE"
 
-[node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="SettingsButton" type="Button" parent="UI/Root/TopBar/Margin/HBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(105, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "PLAY RACE"
-
-[node name="SettingsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
 text = "SETTINGS"
 
-[node name="ExitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="ReplayIntroButton" type="Button" parent="UI/Root/TopBar/Margin/HBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(88, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+text = "INTRO"
+
+[node name="ExitButton" type="Button" parent="UI/Root/TopBar/Margin/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 40)
+layout_mode = 2
 text = "EXIT"
 
-[node name="VersionLabel" type="Label" parent="."]
-unique_name_in_owner = true
+[node name="BottomCards" type="HBoxContainer" parent="UI/Root"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -32.0
-offset_bottom = -8.0
+offset_left = 24.0
+offset_top = -126.0
+offset_right = -24.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.65, 0.72, 0.8, 1)
-theme_override_font_sizes/font_size = 13
-text = "v1.0"
-horizontal_alignment = 1
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="QuickRaceCard" type="Button" parent="UI/Root/BottomCards"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "QUICK RACE
+MODE & TRACK SELECT"
+
+[node name="CareerCard" type="Button" parent="UI/Root/BottomCards"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "CAREER / CHAMPIONSHIPS
+3-ROUND SERIES"
+
+[node name="MasteryCard" type="Button" parent="UI/Root/BottomCards"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "MASTERY / CHALLENGES
+OVERTAKING & CLEAN-LAP"

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="SimHandlingConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/physics/sim_handling_config.gd" id="1_shc"]
+
+[resource]
+script = ExtResource("1_shc")
+mass_kg = 1280.0
+center_of_mass_offset = Vector3(0, 0.18, 0)
+aero_downforce_coeff = 1.4
+aero_drag_coeff = 0.34
+wheel_radius = 0.34
+suspension_rest_length = 0.38
+suspension_travel = 0.22
+spring_stiffness = 28000.0
+damper_compression = 3200.0
+damper_rebound = 3800.0
+anti_roll_stiffness = 7500.0
+peak_tire_grip = 1.35
+lateral_stiffness = 15.0
+longitudinal_stiffness = 14.0
+asphalt_grip = 1.0
+curb_grip = 0.88
+grass_grip = 0.58
+wet_grip = 0.74
+max_steer_angle_deg = 32.0
+min_steer_angle_deg = 11.0
+steer_falloff_speed_kmh = 165.0
+steer_response_speed = 8.0
+drivetrain = 1
+awd_front_split = 0.42
+differential_lock = 0.45
+peak_engine_torque_nm = 520.0
+idle_rpm = 950.0
+redline_rpm = 7400.0
+final_drive_ratio = 3.9
+gear_ratios = PackedFloat32Array(3.2, 2.15, 1.55, 1.18, 0.94)
+reverse_ratio = 3.1
+engine_braking_torque = 75.0
+max_brake_torque_nm = 3600.0
+front_brake_bias = 0.62
+abs_enabled = true
+abs_slip_threshold = 0.18
+tcs_enabled = true
+tcs_slip_threshold = 0.45
+stability_assist_enabled = true
+stability_assist_strength = 0.35

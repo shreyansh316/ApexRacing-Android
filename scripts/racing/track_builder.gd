@@ -29,7 +29,7 @@ static func build_track(root: Node3D, config: TrackConfig, quality_level: int) -
 		tangents.append(fwd)
 		rights.append(right)
 
-	_build_ground_plane(root)
+	_build_ground_plane(root, config)
 	_build_road_and_curbs(root, points, rights, config)
 	_build_barriers(root, points, rights, config)
 	_build_start_finish_gantry(root, points[0], tangents[0], rights[0], config.road_width)
@@ -68,26 +68,27 @@ static func _build_closed_curve(control_pts: PackedVector3Array) -> Curve3D:
 	return curve
 
 
-static func _build_ground_plane(root: Node3D) -> void:
+static func _build_ground_plane(root: Node3D, config: TrackConfig) -> void:
 	var ground_body := StaticBody3D.new()
 	ground_body.name = "GroundPlane"
 	ground_body.collision_layer = GameConstants.LAYER_WORLD
 	ground_body.collision_mask = 0
+	ground_body.set_meta("surface_type", config.runoff_surface_type)
 
 	var col := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(600.0, 1.0, 600.0)
+	box.size = Vector3(800.0, 1.0, 800.0)
 	col.shape = box
-	col.position = Vector3(-80.0, -0.5, 0.0)
+	col.position = Vector3(0.0, -0.5, 0.0)
 	ground_body.add_child(col)
 
 	var mesh_inst := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(600.0, 600.0)
+	plane.size = Vector2(800.0, 800.0)
 	mesh_inst.mesh = plane
-	mesh_inst.position = Vector3(-80.0, -0.02, 0.0)
+	mesh_inst.position = Vector3(0.0, -0.02, 0.0)
 	var grass_mat := StandardMaterial3D.new()
-	grass_mat.albedo_color = Color(0.18, 0.36, 0.16)
+	grass_mat.albedo_color = config.ground_color
 	grass_mat.roughness = 0.95
 	mesh_inst.material_override = grass_mat
 	ground_body.add_child(mesh_inst)
@@ -114,6 +115,9 @@ static func _build_road_and_curbs(
 	var st_curb_b := SurfaceTool.new()
 	st_curb_b.begin(Mesh.PRIMITIVE_TRIANGLES)
 
+	var road_faces := PackedVector3Array()
+	var curb_faces := PackedVector3Array()
+
 	for i in range(n):
 		var i_next: int = (i + 1) % n
 		var p0: Vector3 = points[i]
@@ -127,6 +131,7 @@ static func _build_road_and_curbs(
 		var rr1: Vector3 = p1 + r1 * half_w + Vector3(0, 0.02, 0)
 
 		_add_quad(st_road, l0, rr0, rr1, l1, Vector3.UP)
+		_add_quad_to_faces(road_faces, l0, rr0, rr1, l1)
 
 		# Alternating red/white curbs on both sides
 		var target_st: SurfaceTool = st_curb_a if (i % 2 == 0) else st_curb_b
@@ -135,12 +140,14 @@ static func _build_road_and_curbs(
 		var cl1_in: Vector3 = p1 - r1 * half_w + Vector3(0, 0.03, 0)
 		var cl1_out: Vector3 = p1 - r1 * (half_w + curb_w) + Vector3(0, 0.03, 0)
 		_add_quad(target_st, cl0_out, cl0_in, cl1_in, cl1_out, Vector3.UP)
+		_add_quad_to_faces(curb_faces, cl0_out, cl0_in, cl1_in, cl1_out)
 
 		var cr0_in: Vector3 = p0 + r0 * half_w + Vector3(0, 0.03, 0)
 		var cr0_out: Vector3 = p0 + r0 * (half_w + curb_w) + Vector3(0, 0.03, 0)
 		var cr1_in: Vector3 = p1 + r1 * half_w + Vector3(0, 0.03, 0)
 		var cr1_out: Vector3 = p1 + r1 * (half_w + curb_w) + Vector3(0, 0.03, 0)
 		_add_quad(target_st, cr0_in, cr0_out, cr1_out, cr1_in, Vector3.UP)
+		_add_quad_to_faces(curb_faces, cr0_in, cr0_out, cr1_out, cr1_in)
 
 	var road_mat := StandardMaterial3D.new()
 	road_mat.albedo_color = Color(0.16, 0.17, 0.19)
@@ -169,6 +176,28 @@ static func _build_road_and_curbs(
 	curb_b_mi.material_override = curb_white
 	root.add_child(curb_b_mi)
 
+	_add_surface_collider(root, "RoadCollider", road_faces, &"asphalt")
+	_add_surface_collider(root, "CurbCollider", curb_faces, &"curb")
+
+
+static func _add_surface_collider(
+	root: Node3D,
+	body_name: String,
+	faces: PackedVector3Array,
+	surface_type: StringName
+) -> void:
+	var body := StaticBody3D.new()
+	body.name = body_name
+	body.collision_layer = GameConstants.LAYER_WORLD
+	body.collision_mask = 0
+	body.set_meta("surface_type", surface_type)
+	var shape := ConcavePolygonShape3D.new()
+	shape.set_faces(faces)
+	var col := CollisionShape3D.new()
+	col.shape = shape
+	body.add_child(col)
+	root.add_child(body)
+
 
 static func _build_barriers(
 	root: Node3D,
@@ -178,6 +207,7 @@ static func _build_barriers(
 ) -> void:
 	var n: int = points.size()
 	var offset: float = config.road_width * 0.5 + config.barrier_offset
+	var thickness: float = 0.45
 	var h: float = config.barrier_height
 
 	var st := SurfaceTool.new()
@@ -198,24 +228,36 @@ static func _build_barriers(
 		var r1: Vector3 = rights[i_next]
 
 		for side in [-1.0, 1.0]:
-			var b0: Vector3 = p0 + r0 * (offset * side)
-			var b1: Vector3 = p1 + r1 * (offset * side)
-			var t0: Vector3 = b0 + Vector3(0, h, 0)
-			var t1: Vector3 = b1 + Vector3(0, h, 0)
+			var b0_in: Vector3 = p0 + r0 * (offset * side)
+			var b1_in: Vector3 = p1 + r1 * (offset * side)
+			var t0_in: Vector3 = b0_in + Vector3(0, h, 0)
+			var t1_in: Vector3 = b1_in + Vector3(0, h, 0)
+
+			var b0_out: Vector3 = p0 + r0 * ((offset + thickness) * side)
+			var b1_out: Vector3 = p1 + r1 * ((offset + thickness) * side)
+			var t0_out: Vector3 = b0_out + Vector3(0, h, 0)
+			var t1_out: Vector3 = b1_out + Vector3(0, h, 0)
+
 			var inward: Vector3 = -r0 * side
+			var outward: Vector3 = r0 * side
 
 			if side > 0.0:
-				_add_quad(st, b0, b1, t1, t0, inward)
-				_add_quad_to_faces(col_faces, b0, b1, t1, t0)
+				# Inner face, outer face, and top cap with proper CCW winding
+				_add_quad(st, b0_in, b1_in, t1_in, t0_in, inward)
+				_add_quad(st, b1_out, b0_out, t0_out, t1_out, outward)
+				_add_quad(st, t0_in, t1_in, t1_out, t0_out, Vector3.UP)
+				_add_quad_to_faces(col_faces, b0_in, b1_in, t1_in, t0_in)
 			else:
-				_add_quad(st, b1, b0, t0, t1, inward)
-				_add_quad_to_faces(col_faces, b1, b0, t0, t1)
+				_add_quad(st, b1_in, b0_in, t0_in, t1_in, inward)
+				_add_quad(st, b0_out, b1_out, t1_out, t0_out, outward)
+				_add_quad(st, t1_in, t0_in, t0_out, t1_out, Vector3.UP)
+				_add_quad_to_faces(col_faces, b1_in, b0_in, t0_in, t1_in)
 
 	var barrier_mat := StandardMaterial3D.new()
 	barrier_mat.albedo_color = Color(0.75, 0.78, 0.82)
-	barrier_mat.metallic = 0.4
-	barrier_mat.roughness = 0.5
-	barrier_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	barrier_mat.metallic = 0.25
+	barrier_mat.roughness = 0.6
+	barrier_mat.cull_mode = BaseMaterial3D.CULL_BACK
 
 	var barrier_mi := MeshInstance3D.new()
 	barrier_mi.name = "BarrierMesh"

@@ -3,11 +3,12 @@ extends Node
 
 ## Manages engine, tire, brake, collision, countdown, and UI audio playback.
 
-var _player_vehicle: VehicleController = null
+var _player_vehicle: RigidBody3D = null
 
 var _engine_player: AudioStreamPlayer
 var _tire_player: AudioStreamPlayer
 var _brake_player: AudioStreamPlayer
+var _rain_player: AudioStreamPlayer
 var _sfx_player: AudioStreamPlayer
 var _ui_player: AudioStreamPlayer
 
@@ -35,6 +36,11 @@ func _ready() -> void:
 	_brake_player.volume_db = -60.0
 	add_child(_brake_player)
 
+	_rain_player = AudioStreamPlayer.new()
+	_rain_player.stream = ProceduralAudio.create_noise_loop(680.0)
+	_rain_player.volume_db = -60.0
+	add_child(_rain_player)
+
 	_sfx_player = AudioStreamPlayer.new()
 	add_child(_sfx_player)
 
@@ -47,13 +53,26 @@ func _ready() -> void:
 	_ui_click = ProceduralAudio.create_beep_sfx(740.0, 0.06)
 
 
-func bind_player_vehicle(vehicle: VehicleController) -> void:
+func _exit_tree() -> void:
+	for player_node in [_engine_player, _tire_player, _brake_player, _rain_player, _sfx_player, _ui_player]:
+		if player_node != null:
+			player_node.stop()
+			player_node.stream = null
+	_impact_stream = null
+	_beep_low = null
+	_beep_high = null
+	_ui_click = null
+
+
+func bind_player_vehicle(vehicle: RigidBody3D) -> void:
 	_player_vehicle = vehicle
-	if not _player_vehicle.collided.is_connected(_on_vehicle_collided):
-		_player_vehicle.collided.connect(_on_vehicle_collided)
+	if not _player_vehicle.is_connected("collided", _on_vehicle_collided):
+		_player_vehicle.connect("collided", _on_vehicle_collided)
 	_engine_player.play()
 	_tire_player.play()
 	_brake_player.play()
+	if _rain_player != null:
+		_rain_player.play()
 
 
 func _process(_delta: float) -> void:
@@ -61,11 +80,15 @@ func _process(_delta: float) -> void:
 		_engine_player.stream_paused = true
 		_tire_player.stream_paused = true
 		_brake_player.stream_paused = true
+		if _rain_player != null:
+			_rain_player.stream_paused = true
 		return
 
 	_engine_player.stream_paused = false
 	_tire_player.stream_paused = false
 	_brake_player.stream_paused = false
+	if _rain_player != null:
+		_rain_player.stream_paused = false
 
 	var eng_vol: float = maxf(SettingsManager.engine_volume, 0.001)
 	var sfx_vol: float = maxf(SettingsManager.sfx_volume, 0.001)
@@ -88,6 +111,14 @@ func _process(_delta: float) -> void:
 		_brake_player.volume_db = linear_to_db(sfx_vol * 0.28)
 	else:
 		_brake_player.volume_db = -60.0
+
+	# Weather-dependent rain ambience
+	if _rain_player != null:
+		var rain_i: float = GameManager.active_world.rain_intensity if GameManager.active_world != null else 0.0
+		if rain_i > 0.05:
+			_rain_player.volume_db = linear_to_db(sfx_vol * rain_i * 0.22)
+		else:
+			_rain_player.volume_db = -60.0
 
 
 func _on_vehicle_collided(impact_speed: float) -> void:

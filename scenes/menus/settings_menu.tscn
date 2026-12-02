@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="1_sm"]
+[ext_resource type="Theme" path="res://resources/settings/apex_ui_theme.tres" id="2_thm"]
 
 [node name="SettingsMenu" type="Control"]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_thm")
 script = ExtResource("1_sm")
 
 [node name="Background" type="ColorRect" parent="."]
@@ -18,104 +20,264 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.0588235, 0.0823529, 0.12549, 0.941176)
+color = Color(0.0392157, 0.0666667, 0.12549, 0.960784)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="OuterMargin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(560, 480)
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
-layout_mode = 2
-theme_override_constants/margin_left = 32
+theme_override_constants/margin_left = 36
 theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 32
+theme_override_constants/margin_right = 36
 theme_override_constants/margin_bottom = 28
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+[node name="MainVBox" type="VBoxContainer" parent="OuterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderBar" type="HBoxContainer" parent="OuterMargin/MainVBox"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "SETTINGS"
-horizontal_alignment = 1
-
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 16
-columns = 2
-
-[node name="QualityLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Graphics Quality"
-
-[node name="QualityOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="Title" type="Label" parent="OuterMargin/MainVBox/HeaderBar"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.980392, 0.980392, 0.988235, 1)
+text = "SETTINGS"
+
+[node name="Subtitle" type="Label" parent="OuterMargin/MainVBox/HeaderBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "APEX RACING MOTORSPORT SUITE"
+vertical_alignment = 1
+
+[node name="ColumnsHBox" type="HBoxContainer" parent="OuterMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="NavPanel" type="PanelContainer" parent="OuterMargin/MainVBox/ColumnsHBox"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="NavMargin" type="MarginContainer" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="NavVBox" type="VBoxContainer" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SoundDisplayTabBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin/NavVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "SOUND & DISPLAY"
+
+[node name="ControlsTabBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin/NavVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+toggle_mode = true
+text = "CONTROLS"
+
+[node name="LanguageTabBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin/NavVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+toggle_mode = true
+text = "LANGUAGE"
+
+[node name="AboutTabBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin/NavVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+toggle_mode = true
+text = "ABOUT & HELP"
+
+[node name="ResetTabBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin/NavVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+toggle_mode = true
+text = "RESET PROGRESS"
+
+[node name="NavSpacer" type="Control" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin/NavVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackButton" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/NavPanel/NavMargin/NavVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "BACK"
+
+[node name="ContentPanel" type="PanelContainer" parent="OuterMargin/MainVBox/ColumnsHBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MasterLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="ContentMargin" type="MarginContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Master Volume"
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
 
-[node name="MasterSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TabStack" type="VBoxContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SoundDisplayTab" type="GridContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="QualityLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+layout_mode = 2
+text = "Graphics Quality"
+
+[node name="QualityOption" type="OptionButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MasterLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+layout_mode = 2
+text = "Master / Music Volume"
+
+[node name="MasterSlider" type="HSlider" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 32)
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 value = 0.85
 
-[node name="EngineLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="EngineLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
 text = "Engine Volume"
 
-[node name="EngineSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="EngineSlider" type="HSlider" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 32)
+custom_minimum_size = Vector2(280, 32)
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 value = 0.8
 
-[node name="SfxLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="SfxLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
 text = "SFX Volume"
 
-[node name="SfxSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="SfxSlider" type="HSlider" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 32)
+custom_minimum_size = Vector2(280, 32)
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 value = 0.85
 
-[node name="SensitivityLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="CameraLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+text = "Camera View"
+
+[node name="CameraOption" type="OptionButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeedUnitLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+layout_mode = 2
+text = "Speed Unit"
+
+[node name="SpeedUnitOption" type="OptionButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CinematicsLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+layout_mode = 2
+text = "Race & Menu Cinematics"
+
+[node name="CinematicsCheck" type="CheckButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Enabled"
+
+[node name="ReducedFxLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+layout_mode = 2
+text = "Reduced Motion / FX"
+
+[node name="ReducedFxCheck" type="CheckButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enabled"
+
+[node name="FpsLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+layout_mode = 2
+text = "Show FPS Counter"
+
+[node name="FpsCheck" type="CheckButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/SoundDisplayTab"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enabled"
+
+[node name="ControlsTab" type="VBoxContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="ControlsGrid" type="GridContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ControlsTab"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="ControlSchemeLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ControlsTab/ControlsGrid"]
+layout_mode = 2
+text = "Control Scheme"
+
+[node name="ControlSchemeOption" type="OptionButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ControlsTab/ControlsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SensitivityLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ControlsTab/ControlsGrid"]
+layout_mode = 2
 text = "Steering Sensitivity"
 
-[node name="SensitivitySlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="SensitivitySlider" type="HSlider" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ControlsTab/ControlsGrid"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 32)
+custom_minimum_size = Vector2(280, 32)
 layout_mode = 2
 size_flags_horizontal = 3
 min_value = 0.4
@@ -123,23 +285,122 @@ max_value = 2.0
 step = 0.1
 value = 1.0
 
-[node name="FpsLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
+[node name="ControlsHelpLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ControlsTab"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.768627, 0.831373, 0.921569, 1)
+text = "TOUCH CONTROLS: Left thumb steers (< / >), Right thumb controls Brake/Reverse and Throttle.
+TILT STEERING: Uses device accelerometer for steering when available, with on-screen pedals.
+KEYBOARD / GAMEPAD: A/D or Arrow keys steer, W/Up accelerates, S/Down brakes, Esc pauses."
+autowrap_mode = 3
+
+[node name="LanguageTab" type="VBoxContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="CurrentLangLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/LanguageTab"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "Show FPS Counter"
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "Active Language: English (en)"
 
-[node name="FpsCheck" type="CheckButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
-unique_name_in_owner = true
+[node name="LangGrid" type="GridContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/LanguageTab"]
 layout_mode = 2
-text = "Enabled"
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
 
-[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="LangEnBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/LanguageTab/LangGrid"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 52)
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "English"
+
+[node name="LangFrBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/LanguageTab/LangGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "Français"
+
+[node name="LangDeBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/LanguageTab/LangGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "Deutsch"
+
+[node name="LangEsBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/LanguageTab/LangGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "Español"
+
+[node name="AboutTab" type="VBoxContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="AboutHeader" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/AboutTab"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "BACK"
+theme_override_colors/font_color = Color(0.960784, 0.619608, 0.0431373, 1)
+text = "APEX RACING 2.0 — PHASE 4 MOTORSPORT EDITION"
+
+[node name="AboutBody" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/AboutTab"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.847059, 0.890196, 0.960784, 1)
+text = "WHAT'S NEW:
+- 3D Garage Showcase with Paint, Finish, Wheel & Suspension/Diff/Brake Bias tuning
+- Real 4-wheel raycast simulation physics with surface grip (Asphalt, Curb, Grass, Gravel)
+- 10 Race Modes across Apex International Circuit & Coastal Bay GP
+- Cinematic Intro, Stage Flyover & Multi-Camera Rig (Chase, Hood, Cockpit, Bumper)
+
+OFFLINE-FIRST PRIVACY:
+All profiles, lap records, and vehicle customizations are stored locally on your device."
+autowrap_mode = 3
+
+[node name="DataSharingCheck" type="CheckButton" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/AboutTab"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Allow Anonymous Local Telemetry Logs (Offline Only)"
+
+[node name="ResetTab" type="VBoxContainer" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="ResetWarning" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ResetTab"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.972549, 0.443137, 0.443137, 1)
+text = "Resetting progress clears your credits, vehicle customization, and saved career/intro state. Graphics and control settings are preserved."
+autowrap_mode = 3
+
+[node name="ResetConfirmOpenBtn" type="Button" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ResetTab"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "RESET ALL PROGRESS"
+
+[node name="ResetStatusLabel" type="Label" parent="OuterMargin/MainVBox/ColumnsHBox/ContentPanel/ContentMargin/ScrollContainer/TabStack/ResetTab"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.301961, 0.831373, 0.568627, 1)
+
+[node name="ResetConfirmDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Confirm Reset"
+initial_position = 1
+size = Vector2i(420, 160)
+ok_button_text = "RESET"
+dialog_text = "Reset all credits, customization, and saved progress? This cannot be undone."

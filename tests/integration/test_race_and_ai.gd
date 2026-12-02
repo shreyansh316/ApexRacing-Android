@@ -39,7 +39,7 @@ static func run(tree: SceneTree) -> Array[Dictionary]:
 
 	# Record AI start positions, then run 3.5s of physics with player accelerating too
 	InputManager.set_touch_accelerate(true)
-	var ai_cars: Array[VehicleController] = race_scene.vehicle_manager.ai_vehicles
+	var ai_cars: Array[RigidBody3D] = race_scene.vehicle_manager.ai_vehicles
 	var start_positions: Array[Vector3] = []
 	for car in ai_cars:
 		start_positions.append(car.global_position)

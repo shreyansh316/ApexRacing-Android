@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AIPersonalityProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/ai_personality_profile.gd" id="1_app"]
+
+[resource]
+script = ExtResource("1_app")
+personality_name = "Consistent"
+personality_type = 3
+corner_speed_factor = 0.97
+overtake_aggression = 0.50
+defensive_strength = 0.40
+overtake_trigger_dist = 17.0
+pace_variance = 0.0
