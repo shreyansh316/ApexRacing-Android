@@ -4,7 +4,7 @@
 
 Executed via:
 ```powershell
-Godot_v4.7.2-stable_win64_console.exe --headless --path d:\games\game\ApexRacing tests/test_runner.tscn
+D:\games\game\_tools\godot\Godot_v4.7.2-stable_win64_console.exe --headless --path D:\games\game\ApexRacing tests/test_runner.tscn
 ```
 
 ### Results (`18 PASSED, 0 FAILED`, `ExitCode=0`)
@@ -30,6 +30,23 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path d:\games\game\ApexRacing
 | 17 | All core scenes load cleanly | PASS | `checked=8 failed=[]` |
 | 18 | RaceScene setup & physics budget | PASS | `setup=28.3ms avg_tick_interval=16.56ms (180 frames)` |
 
-## Android APK Export & Physical Device Testing
-- **APK Export Status:** BLOCKED — Godot 4.7.2 export templates (`4.7.2.stable`) and `export_presets.cfg` are installed, and `debug.keystore` exists, but Android SDK (`platform-tools` / `build-tools` / `apksigner`) is not installed at `C:\Users\shrey\AppData\Local\Android\Sdk` and `java_sdk_path` is unset in `editor_settings-4.7.tres`.
-- **Physical Device Testing Status:** BLOCKED — No `adb` binary installed and no physical Android device connected to the host machine.
+## Android Debug APK Export
+
+- **Status:** PASS
+- **Output File:** `D:\games\game\ApexRacing\builds\ApexRacing-debug.apk` (`55.07 MB`)
+- **Tooling Configured:**
+  - Godot Export Templates: `C:\Users\shrey\AppData\Roaming\Godot\export_templates\4.7.2.stable`
+  - Android SDK (`platform-tools` + `build-tools;34.0.0`): `D:\games\game\_tools\android_sdk`
+  - Java SDK: `C:\Program Files\Java\jdk-27`
+  - Debug Keystore: `C:\Users\shrey\AppData\Roaming\Godot\keystores\debug.keystore`
+- **Verification:** `apksigner.bat verify --print-certs` confirmed valid signature (`CN=Godot, OU=Godot Engine, O=Stichting Godot, C=NL`, SHA-256 `71efad9fdabbaa7aed4d1b467b874cfe4e9d2bb086b6dc0ddeda88f139eefa6b`).
+
+## Physical Android Device Testing
+
+- **Status:** BLOCKED
+- **Evidence:** `D:\games\game\_tools\android_sdk\platform-tools\adb.exe devices -l` returned `List of devices attached` (no physical device or emulator connected).
+- **Remaining Steps to Test on Device:**
+  1. Enable **USB Debugging** in Android Developer Options and connect the phone via USB.
+  2. Verify detection: `D:\games\game\_tools\android_sdk\platform-tools\adb.exe devices -l`
+  3. Install APK: `D:\games\game\_tools\android_sdk\platform-tools\adb.exe install -r D:\games\game\ApexRacing\builds\ApexRacing-debug.apk`
+  4. Launch and capture logs: `adb logcat -s godot`
