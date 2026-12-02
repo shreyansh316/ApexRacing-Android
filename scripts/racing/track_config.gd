@@ -11,7 +11,6 @@ extends Resource
 @export var sample_segments: int = 180
 @export var checkpoint_count: int = 12
 @export var control_points: PackedVector3Array = PackedVector3Array([
-	Vector3(0, 0, -60),
 	Vector3(0, 0, 0),
 	Vector3(0, 0, 75),
 	Vector3(-25, 0, 125),
@@ -24,4 +23,5 @@ extends Resource
 	Vector3(-90, 0, -135),
 	Vector3(-30, 0, -110),
 	Vector3(-5, 0, -90),
+	Vector3(0, 0, -60),
 ])

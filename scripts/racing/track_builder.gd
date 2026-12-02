@@ -24,7 +24,7 @@ static func build_track(root: Node3D, config: TrackConfig, quality_level: int) -
 		if fwd.length_squared() < 0.0001:
 			fwd = Vector3.BACK
 		fwd = fwd.normalized()
-		var right: Vector3 = fwd.cross(Vector3.UP).normalized()
+		var right: Vector3 = Vector3.UP.cross(fwd).normalized()
 		points.append(p)
 		tangents.append(fwd)
 		rights.append(right)
@@ -290,7 +290,7 @@ static func _build_checkpoints(
 		var fwd: Vector3 = (pos_next - pos)
 		fwd.y = 0.0
 		fwd = fwd.normalized()
-		var right: Vector3 = fwd.cross(Vector3.UP).normalized()
+		var right: Vector3 = Vector3.UP.cross(fwd).normalized()
 
 		var gate := CheckpointGate.new()
 		gate.name = "Checkpoint_%02d" % i
@@ -322,7 +322,7 @@ static func _build_starting_grid(curve: Curve3D, total_length: float) -> Array[T
 		var fwd: Vector3 = (pos_next - pos)
 		fwd.y = 0.0
 		fwd = fwd.normalized()
-		var right: Vector3 = fwd.cross(Vector3.UP).normalized()
+		var right: Vector3 = Vector3.UP.cross(fwd).normalized()
 		var spawn_pos: Vector3 = pos + right * offsets_side[i] + Vector3(0, 0.35, 0)
 		var basis := Basis(right, Vector3.UP, fwd)
 		transforms.append(Transform3D(basis, spawn_pos))

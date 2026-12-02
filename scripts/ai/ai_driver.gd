@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 
 	# Basic overtaking: check if another car is directly ahead
 	_update_overtake_offset(delta)
-	target_pos += right * (lane_offset + _overtake_offset)
+	target_pos += right * clampf(lane_offset + _overtake_offset, -4.2, 4.2)
 
 	# Steering calculation (+Z is forward, +steer turns left)
 	var to_target: Vector3 = target_pos - vehicle.global_position
@@ -125,12 +125,13 @@ func _update_overtake_offset(delta: float) -> void:
 			continue
 		var diff: Vector3 = other.global_position - vehicle.global_position
 		var dist: float = diff.length()
-		if dist < 13.0 and diff.dot(fwd) > 1.5:
+		if dist < 22.0 and diff.dot(fwd) > 0.5:
 			var lateral: float = diff.dot(right)
-			desired_offset = -3.4 if lateral >= 0.0 else 3.4
-			break
+			if absf(lateral) < 3.5:
+				desired_offset = -5.0 if lateral >= 0.0 else 5.0
+				break
 
-	_overtake_offset = move_toward(_overtake_offset, desired_offset, 4.5 * delta)
+	_overtake_offset = move_toward(_overtake_offset, desired_offset, 12.0 * delta)
 
 
 func _snap_back_to_track_if_still_stuck() -> void:
@@ -142,7 +143,7 @@ func _snap_back_to_track_if_still_stuck() -> void:
 	var fwd: Vector3 = (pos_next - pos)
 	fwd.y = 0.0
 	fwd = fwd.normalized()
-	var right: Vector3 = fwd.cross(Vector3.UP).normalized()
+	var right: Vector3 = Vector3.UP.cross(fwd).normalized()
 	vehicle.reset_vehicle(Transform3D(Basis(right, Vector3.UP, fwd), pos + Vector3(0, 0.45, 0)))
 	_current_wp_idx = _find_nearest_waypoint_idx(pos)
 

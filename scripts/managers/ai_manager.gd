@@ -6,7 +6,7 @@ extends Node
 var drivers: Array[AIDriver] = []
 
 const AI_SKILLS: Array[float] = [0.95, 0.90, 0.85]
-const AI_LANES: Array[float] = [-2.2, 2.2, 0.0]
+const AI_LANES: Array[float] = [2.6, -2.6, 2.6]
 
 
 func setup_ai(

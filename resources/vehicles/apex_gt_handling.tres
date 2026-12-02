@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_vhc")
-max_engine_force = 3800.0
+max_engine_force = 4800.0
 max_speed_kmh = 195.0
 reverse_force = 2200.0
 max_reverse_kmh = 55.0
