@@ -1,0 +1,80 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_controller.gd" id="1_vc"]
+[ext_resource type="Script" path="res://scripts/vehicles/engine_system.gd" id="2_eng"]
+[ext_resource type="Script" path="res://scripts/vehicles/steering_system.gd" id="3_str"]
+[ext_resource type="Script" path="res://scripts/vehicles/brake_system.gd" id="4_brk"]
+[ext_resource type="Script" path="res://scripts/vehicles/suspension_system.gd" id="5_sus"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(1.84, 0.72, 4.3)
+
+[node name="Vehicle" type="VehicleBody3D"]
+collision_layer = 2
+collision_mask = 23
+mass = 1200.0
+script = ExtResource("1_vc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="BodyVisuals" type="Node3D" parent="."]
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.34, 1.42)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.34
+wheel_rest_length = 0.18
+suspension_travel = 0.24
+suspension_stiffness = 48.0
+suspension_max_force = 9500.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.34, 1.42)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.34
+wheel_rest_length = 0.18
+suspension_travel = 0.24
+suspension_stiffness = 48.0
+suspension_max_force = 9500.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.34, -1.38)
+use_as_traction = true
+wheel_radius = 0.34
+wheel_rest_length = 0.18
+suspension_travel = 0.24
+suspension_stiffness = 48.0
+suspension_max_force = 9500.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.34, -1.38)
+use_as_traction = true
+wheel_radius = 0.34
+wheel_rest_length = 0.18
+suspension_travel = 0.24
+suspension_stiffness = 48.0
+suspension_max_force = 9500.0
+damping_compression = 0.85
+damping_relaxation = 0.9
+
+[node name="EngineSystem" type="Node" parent="."]
+script = ExtResource("2_eng")
+
+[node name="SteeringSystem" type="Node" parent="."]
+script = ExtResource("3_str")
+
+[node name="BrakeSystem" type="Node" parent="."]
+script = ExtResource("4_brk")
+
+[node name="SuspensionSystem" type="Node" parent="."]
+script = ExtResource("5_sus")

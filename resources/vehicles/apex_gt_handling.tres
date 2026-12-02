@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="VehicleHandlingConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_handling_config.gd" id="1_vhc"]
+
+[resource]
+script = ExtResource("1_vhc")
+max_engine_force = 3800.0
+max_speed_kmh = 195.0
+reverse_force = 2200.0
+max_reverse_kmh = 55.0
+downforce_factor = 18.0
+max_steer_angle_deg = 30.0
+min_steer_angle_deg = 10.0
+steer_speed_falloff_kmh = 150.0
+steer_response_speed = 7.5
+max_brake_force = 95.0
+coast_drag_force = 6.0
+suspension_travel = 0.24
+suspension_stiffness = 48.0
+suspension_max_force = 9500.0
+damping_compression = 0.85
+damping_relaxation = 0.90
+front_friction_slip = 3.4
+rear_friction_slip = 3.1
+wheel_radius = 0.34
+wheel_rest_length = 0.18
