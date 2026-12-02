@@ -5,6 +5,7 @@ extends Node
 const TestVehicleAndInput = preload("res://tests/unit/test_vehicle_and_input.gd")
 const TestRaceProgressAndSettings = preload("res://tests/unit/test_race_progress_and_settings.gd")
 const TestRaceAndAI = preload("res://tests/integration/test_race_and_ai.gd")
+const TestPerfAndScenes = preload("res://tests/performance/test_performance_and_scenes.gd")
 
 
 func _ready() -> void:
@@ -19,6 +20,7 @@ func _run_all() -> void:
 	all_results.append_array(await TestVehicleAndInput.run(tree))
 	all_results.append_array(await TestRaceProgressAndSettings.run(tree))
 	all_results.append_array(await TestRaceAndAI.run(tree))
+	all_results.append_array(await TestPerfAndScenes.run(tree))
 
 	var passed_count: int = 0
 	var failed_count: int = 0

@@ -7,7 +7,7 @@ Executed via:
 Godot_v4.7.2-stable_win64_console.exe --headless --path d:\games\game\ApexRacing tests/test_runner.tscn
 ```
 
-### Results (`16 PASSED, 0 FAILED`)
+### Results (`18 PASSED, 0 FAILED`, `ExitCode=0`)
 
 | # | Test Case | Status | Observed Evidence |
 |---|---|---|---|
@@ -27,6 +27,9 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path d:\games\game\ApexRacing
 | 14 | Race timer progression | PASS | `race_time=3.49s` |
 | 15 | AI navigation (3 opponents driving) | PASS | `ai_count=3 dists=[24.0m(100kmh), 24.6m(101kmh), 25.5m(102kmh)]` |
 | 16 | Race restart reset | PASS | `state=1 timer=0.00 cars=4` |
+| 17 | All core scenes load cleanly | PASS | `checked=8 failed=[]` |
+| 18 | RaceScene setup & physics budget | PASS | `setup=28.3ms avg_tick_interval=16.56ms (180 frames)` |
 
-## Android Physical Device Testing
-- **Status:** BLOCKED (No Android SDK / ADB installed and no physical Android device connected to the host machine).
+## Android APK Export & Physical Device Testing
+- **APK Export Status:** BLOCKED — Godot 4.7.2 export templates (`4.7.2.stable`) and `export_presets.cfg` are installed, and `debug.keystore` exists, but Android SDK (`platform-tools` / `build-tools` / `apksigner`) is not installed at `C:\Users\shrey\AppData\Local\Android\Sdk` and `java_sdk_path` is unset in `editor_settings-4.7.tres`.
+- **Physical Device Testing Status:** BLOCKED — No `adb` binary installed and no physical Android device connected to the host machine.
