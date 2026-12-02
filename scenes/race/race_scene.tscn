@@ -1,0 +1,47 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/race_manager.gd" id="1_rm"]
+[ext_resource type="Script" path="res://scripts/managers/track_manager.gd" id="2_tm"]
+[ext_resource type="Script" path="res://scripts/managers/vehicle_manager.gd" id="3_vm"]
+[ext_resource type="Script" path="res://scripts/managers/ai_manager.gd" id="4_am"]
+[ext_resource type="Script" path="res://scripts/managers/race_progress_manager.gd" id="5_rpm"]
+[ext_resource type="Script" path="res://scripts/managers/audio_manager.gd" id="6_aud"]
+[ext_resource type="Script" path="res://scripts/camera/vehicle_camera.gd" id="7_cam"]
+[ext_resource type="Script" path="res://scripts/racing/race_scene_controller.gd" id="8_rsc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="10_pm"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results_screen.tscn" id="11_res"]
+
+[node name="RaceScene" type="Node3D"]
+script = ExtResource("1_rm")
+
+[node name="TrackManager" type="Node3D" parent="."]
+script = ExtResource("2_tm")
+
+[node name="VehicleManager" type="Node3D" parent="."]
+script = ExtResource("3_vm")
+
+[node name="AIManager" type="Node" parent="."]
+script = ExtResource("4_am")
+
+[node name="RaceProgressManager" type="Node" parent="."]
+script = ExtResource("5_rpm")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("6_aud")
+
+[node name="VehicleCamera" type="Camera3D" parent="."]
+current = true
+far = 450.0
+script = ExtResource("7_cam")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="RaceHUD" parent="UI" instance=ExtResource("9_hud")]
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("10_pm")]
+
+[node name="ResultsScreen" parent="UI" instance=ExtResource("11_res")]
+
+[node name="RaceSceneController" type="Node" parent="."]
+script = ExtResource("8_rsc")
