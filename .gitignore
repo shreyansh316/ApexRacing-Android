@@ -1,0 +1,17 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot-specific ignores
+*.translation
+export_presets.cfg
+
+# Build outputs
+builds/
+*.apk
+*.aab
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
